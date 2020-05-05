@@ -1,0 +1,48 @@
+# Deployment
+
+## Updating an existing country instance
+
+At this moment, releases of new versions of Maap Store are determined by
+lifecycles of the current project (https://github.com/instedd/maap-collector/projects), usually grouping a 
+couple of features and bug fixes on each iteration. 
+
+Each release is named following `Semantic Versioning` technique (`Major.Minor.Patch` format).
+
+### Updating docker image
+
+Images are updated during `Travis` builds according to "ManasTech" `build.sh` script.
+Whenever a commit with an associated tag and/or a commit belonging to either `master` or a branch prefixed by `release/`
+is pushed, a new version of the image is uploaded to https://hub.docker.com/r/instedd/maap-store/tags
+
+### Upgrading containers in Rancher
+
+Once images are succesfully updated, `app` and `worker` containers are upgraded for each of the targeted country 
+instances. Both app and worker containers have to be upgraded because they're based on the same image.
+Don't forget to delete the now-out-dated stopped containers after the upgrading process finishes successfully.
+
+
+## Creating a new country instance 
+
+### Antibiotics
+
+Each country operates on a different set of antibiotics. In order to load them into the country's database, you can tweak 
+and reuse the fragment of code in `seeds.rb`:
+
+```
+CSV.foreach(
+  Rails.root.join('db', 'seeds', "antibiotics.csv"),
+  headers: true
+) do |row|
+  Antibiotic.find_or_create_by(
+    name: row['name'].split.map(&:capitalize).join(' '),
+    strength_value: row['strength_value'],
+    strength_unit: row['strength_unit'],
+    form: row['form'].split.map(&:capitalize).join(' '),
+    pack_size: row['pack_size'].split.map(&:capitalize).join(' '),
+    brand: row['brand'].split.map(&:capitalize).join(' ')
+  )
+end
+```
+
+For that, replace the content of "antibiotics.csv" with the list of antibiotics for the target country,
+and change the code to match accessor names with proper column names (the one's that are used in the provided antibiotic list)
