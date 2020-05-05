@@ -57,7 +57,7 @@ end
 For that, replace the content of "antibiotics.csv" with the list of antibiotics for the target country,
 and change the code to match accessor names with proper column names (the one's that are used in the provided antibiotic list).
 
-### Caveats && Known Issues
+### Caveats & Known Issues
 
 Sometimes when starting the server, it complains about a sever already running and 
 tell us to check `tmp/pids/server.pid`. If that's so, remove `/app/tmp/pids/server.pid` and restart
