@@ -21,6 +21,17 @@ Don't forget to delete the now-out-dated stopped containers after the upgrading 
 
 ## Creating a new country instance 
 
+### Rancher configuration
+
+Steps on Rancher in order to set up a new instance comprises:
+1. Add a new stack. We are currently using Rancher's "Add from catalog" functionality for that purpose. In this case, choose "maap-store" catalog.
+2. Fill the template. It's highly recommended to copy the values from an existing instance's template, 
+being careful of changing the values of the fields that depends on that specific instance such as the name
+or database related fields.
+3. Create `maap-app-data` and `maap-app-cache` volumes.
+4. Launch the new instance.
+5. Configure the proxy so that it points `maap-store/web`:80
+
 ### Antibiotics
 
 Each country operates on a different set of antibiotics. In order to load them into the country's database, you can tweak 
