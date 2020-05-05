@@ -1,5 +1,3 @@
-# Deployment
-
 ## Updating an existing country instance
 
 At this moment, releases of new versions of Maap Store are determined by
