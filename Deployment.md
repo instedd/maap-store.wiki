@@ -8,7 +8,7 @@ Each release is named following `Semantic Versioning` technique (`Major.Minor.Pa
 
 ### Updating docker image
 
-Images are updated during `Travis` builds according to "ManasTech" `build.sh` script.
+Images are updated during `Travis` builds according to `build.sh` script.
 Whenever a commit with an associated tag and/or a commit belonging to either `master` or a branch prefixed by `release/`
 is pushed, a new version of the image is uploaded to https://hub.docker.com/r/instedd/maap-store/tags
 
