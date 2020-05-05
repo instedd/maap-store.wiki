@@ -4,7 +4,7 @@ At this moment, releases of new versions of Maap Store are determined by
 lifecycles of the current project (https://github.com/instedd/maap-collector/projects), usually grouping a 
 couple of features and bug fixes on each iteration. 
 
-Each release is named following `Semantic Versioning` technique (`Major.Minor.Patch` format).
+Each release is named following `Semantic Versioning` technique (`<Major.Minor.Patch>` format).
 
 ### Updating docker image
 
