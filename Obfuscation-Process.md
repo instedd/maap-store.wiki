@@ -53,7 +53,7 @@ For example, suppose the given Lab Record Import file is being uploaded:
 
 <br/>
 
-Then a hash will be generated for each PID, and two entries will be added to PatientIdHashes's table: 
+Then a hash will be generated for each PID, and two entries will be added to `PatientIdHashes's` table: 
 
 <br/>
 
@@ -78,7 +78,7 @@ Then a hash will be generated for each PID, and two entries will be added to Pat
 
 <br/>
 
-And each value on the `Patient Id` column of the uploaded file will be replaced with its proper hash:
+And each value on the `Patient Id` column of the uploaded file will be replaced with its associated hash:
 
 <br/>
 
@@ -109,3 +109,9 @@ And each value on the `Patient Id` column of the uploaded file will be replaced 
     </tr>
   </tbody>
 </table>
+
+<br/>
+
+⚠️ `PatientIdHashes` table is the only way to keep track of the association between PIDs and hashes.
+This table should be kept during the whole lifespan of the project, in case it's necessary.
+At the end, it's admins responsibility to delete it so that sensitive data is no longer available.
