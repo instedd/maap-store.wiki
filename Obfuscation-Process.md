@@ -48,3 +48,24 @@ For example, suppose the given Lab Record Import file is being uploaded:
     </tr>
   </tbody>
 </table>
+
+Then a hash will be generated for each PID, and two entries will be added to PatientIdHashes's table:
+
+<table>
+  <thead>
+    <tr>
+      <th>Patient Id</th>
+      <th>Hashed value</th>
+    <tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1235</th>
+      <th>b37eebc6-8c7e-4b64-90d1-2a15950a7500</th>
+    </tr>
+    <tr>
+      <th>1237</th>
+      <th>6691083c-8e4a-4040-848a-573a113d1504</th>
+    </tr>
+  </tbody>
+</table>
