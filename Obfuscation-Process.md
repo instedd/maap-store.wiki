@@ -1,5 +1,7 @@
 # Overview
 
+Maap Store offers hashing and obfuscation capabilities to avoid exposing sensitive data
+
 # Patient Identification Numbers (PID)
 
 Lab Record Imports may include a special `Patient ID` column, that indicates
@@ -115,3 +117,7 @@ And each value on the `Patient Id` column of the uploaded file will be replaced 
 ⚠️ `PatientIdHashes` table is the only way to keep track of the association between PIDs and hashes.
 This table should be kept during the whole lifespan of the project, in case it's necessary.
 At the end, it's **admins responsibility** to delete it so sensitive data is no longer available.
+
+# Personal Health Information (PHI)
+
+Some columns in both `Lab Record Imports` and `Electronic Pharmacy Stock Record Imports` may be marked as `phi`, which indicates that 
