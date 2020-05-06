@@ -30,7 +30,7 @@ being careful of changing the values of the fields that depends on that specific
 or database related fields.
 3. Create `maap-app-data` and `maap-app-cache` volumes.
 4. Launch the new instance.
-5. Configure the proxy so that it points `maap-store/web`:80
+5. Configure the proxy so that it points `maap-store/web:80`
 6. Run `rake db:migrate` and `rake db:seed` inside app container
 
 ### Antibiotics
