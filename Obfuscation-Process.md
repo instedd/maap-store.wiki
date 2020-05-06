@@ -82,7 +82,7 @@ And each value on the `Patient Id` column of the uploaded file will be replaced 
 
 <br/>
 
-table>
+<table>
   <thead>
     <tr>
       <th>Patient Id</th>
