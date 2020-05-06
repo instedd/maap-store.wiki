@@ -120,4 +120,4 @@ At the end, it's **admins responsibility** to delete it so sensitive data is no 
 
 # Personal Health Information (PHI)
 
-Some columns in both `Lab Record Imports` and `Electronic Pharmacy Stock Record Imports` may be marked as `phi`, which indicates that 
+Some columns in both `Lab Record Imports` and `Electronic Pharmacy Stock Record Imports` may be marked as `phi`, which indicates that those columns contain sensitive information and have to be obfuscated
