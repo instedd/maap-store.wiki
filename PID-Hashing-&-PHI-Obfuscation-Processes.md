@@ -120,7 +120,7 @@ At the end, it's **admins responsibility** to delete it so sensitive data is no 
 
 # Personal Health Information (PHI)
 
-Some columns in both `Lab Record Imports` and `Electronic Pharmacy Stock Record Imports` may be marked as `phi`, which indicates that those columns contain sensitive information and have to be obfuscated.
+Some columns in both `Lab Record Imports` and `Electronic Pharmacy Stock Record Imports` may be marked as `phi` during an upload, which indicates that those columns contain sensitive information and have to be obfuscated.
 
 For this reason, after uploading a file with `phi` columns, an `obfuscation` step is performed, in which the
 values of `phi` columns are replaced with 'Not available' string and the file is saved.
