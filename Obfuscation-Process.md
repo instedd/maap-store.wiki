@@ -114,4 +114,4 @@ And each value on the `Patient Id` column of the uploaded file will be replaced 
 
 ⚠️ `PatientIdHashes` table is the only way to keep track of the association between PIDs and hashes.
 This table should be kept during the whole lifespan of the project, in case it's necessary.
-At the end, it's admins responsibility to delete it so that sensitive data is no longer available.
+At the end, it's **admins responsibility** to delete it so sensitive data is no longer available.
