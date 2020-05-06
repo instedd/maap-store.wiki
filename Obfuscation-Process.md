@@ -18,3 +18,33 @@ its hashed version and save the file
 
 This hashing process occurs every ~10 minutes through the execution of
 a Sidekiq cron job.
+
+For example, suppose the given Lab Record Import file is being uploaded:
+
+<table>
+  <thead>
+    <tr>
+      <th>Patient Id</th>
+      <th>Lab Id</th>
+      <th>Test Id</th>
+      <th>Result</th>
+      <th>Date</th>
+    <tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1235</th>
+      <th>Main Lab</th>
+      <th>Flu</th>
+      <th>Positive</th>
+      <th>Dec 15, 2019</th>
+    </tr>
+    <tr>
+      <th>1237</th>
+      <th>Main Lab</th>
+      <th>Flu</th>
+      <th>Positive</th>
+      <th>Dec 17, 2019</th>
+    </tr>
+  </tbody>
+</table>
