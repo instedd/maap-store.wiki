@@ -2,7 +2,7 @@
 
 Maap Store offers hashing and obfuscation capabilities to avoid exposing sensitive data.
 
-# Patient Identification Numbers (PID)
+# Patient Identification(PID)
 
 Lab Record Imports may include a special `Patient ID` column, that indicates
 which is the patient associated with a particular lab record.
