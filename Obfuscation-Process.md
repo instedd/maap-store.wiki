@@ -21,7 +21,9 @@ a Sidekiq cron job.
 
 For example, suppose the given Lab Record Import file is being uploaded:
 
-<table style="margin-top: 50px; margin-bottom: 50px;">
+<br/>
+
+<table>
   <thead>
     <tr>
       <th>Patient Id</th>
@@ -49,9 +51,13 @@ For example, suppose the given Lab Record Import file is being uploaded:
   </tbody>
 </table>
 
+<br/>
+
 Then a hash will be generated for each PID, and two entries will be added to PatientIdHashes's table: 
 
-<table style="margin-top: 50px; margin-bottom: 50px;">
+<br/>
+
+<table>
   <thead>
     <tr>
       <th>Patient Id</th>
@@ -69,3 +75,5 @@ Then a hash will be generated for each PID, and two entries will be added to Pat
     </tr>
   </tbody>
 </table>
+
+<br/>
