@@ -77,3 +77,35 @@ Then a hash will be generated for each PID, and two entries will be added to Pat
 </table>
 
 <br/>
+
+And each value on the `Patient Id` column of the uploaded file will be replaced with its proper hash:
+
+<br/>
+
+table>
+  <thead>
+    <tr>
+      <th>Patient Id</th>
+      <th>Lab Id</th>
+      <th>Test Id</th>
+      <th>Result</th>
+      <th>Date</th>
+    <tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>b37eebc6-8c7e-4b64-90d1-2a15950a7500</th>
+      <th>Main Lab</th>
+      <th>Flu</th>
+      <th>Positive</th>
+      <th>Dec 15, 2019</th>
+    </tr>
+    <tr>
+      <th>6691083c-8e4a-4040-848a-573a113d1504</th>
+      <th>Main Lab</th>
+      <th>Flu</th>
+      <th>Positive</th>
+      <th>Dec 17, 2019</th>
+    </tr>
+  </tbody>
+</table>
