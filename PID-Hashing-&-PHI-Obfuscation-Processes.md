@@ -1,6 +1,6 @@
 # Overview
 
-Maap Store offers hashing and obfuscation capabilities to avoid exposing sensitive data
+Maap Store offers hashing and obfuscation capabilities to avoid exposing sensitive data.
 
 # Patient Identification Numbers (PID)
 
@@ -120,4 +120,75 @@ At the end, it's **admins responsibility** to delete it so sensitive data is no 
 
 # Personal Health Information (PHI)
 
-Some columns in both `Lab Record Imports` and `Electronic Pharmacy Stock Record Imports` may be marked as `phi`, which indicates that those columns contain sensitive information and have to be obfuscated
+Some columns in both `Lab Record Imports` and `Electronic Pharmacy Stock Record Imports` may be marked as `phi`, which indicates that those columns contain sensitive information and have to be obfuscated.
+
+For this reason, after uploading a file with `phi` columns, an `obfuscation` step is performed, in which the
+values of `phi` columns are replaced with 'Not available' string and the file is saved.
+
+Recalling our previous example where the following Lab Record Import is being uploaded:
+
+<br/>
+
+<table>
+  <thead>
+    <tr>
+      <th>Patient Id</th>
+      <th>Lab Id</th>
+      <th>Test Id</th>
+      <th>Result</th>
+      <th>Date</th>
+    <tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1235</th>
+      <th>Main Lab</th>
+      <th>Flu</th>
+      <th>Positive</th>
+      <th>Dec 15, 2019</th>
+    </tr>
+    <tr>
+      <th>1237</th>
+      <th>Main Lab</th>
+      <th>Flu</th>
+      <th>Positive</th>
+      <th>Dec 17, 2019</th>
+    </tr>
+  </tbody>
+</table>
+
+<br/>
+
+Suppose that `Result` column has been marked as `phi`. Then, the resulting file would be:
+
+<br/>
+
+<table>
+  <thead>
+    <tr>
+      <th>Patient Id</th>
+      <th>Lab Id</th>
+      <th>Test Id</th>
+      <th>Result</th>
+      <th>Date</th>
+    <tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>b37eebc6-8c7e-4b64-90d1-2a15950a7500</th>
+      <th>Main Lab</th>
+      <th>Flu</th>
+      <th>Not available</th>
+      <th>Dec 15, 2019</th>
+    </tr>
+    <tr>
+      <th>6691083c-8e4a-4040-848a-573a113d1504</th>
+      <th>Main Lab</th>
+      <th>Flu</th>
+      <th>Not available</th>
+      <th>Dec 17, 2019</th>
+    </tr>
+  </tbody>
+</table>
+
+<br/>
