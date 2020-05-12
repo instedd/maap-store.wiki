@@ -18,6 +18,9 @@ Once images are successfully updated, `app` and `worker` containers are upgraded
 instances. Both app and worker containers have to be upgraded because they're based on the same image.
 Don't forget to delete the now-out-dated stopped containers after the upgrading process finishes successfully.
 
+## Run pending migrations (if any)
+
+Run `bundle exec rake db:migrate` if there is any pending migration 
 
 # Creating a new country instance 
 
