@@ -1,26 +1,33 @@
-# Updating an existing country instance
+For security and resilience purposes, there's an instance of the store for each country using the system. When doing a deploy, you will most likely want to do it in all active instances as a minimum, and possibly in all existing instances.
 
 At this moment, releases of new versions of Maap Store are published according to
-lifecycles of collector's projects (https://github.com/instedd/maap-collector/projects), usually grouping a 
+lifecycles of [the collector's projects](https://github.com/instedd/maap-collector/projects), usually grouping a 
 couple of features and bug fixes on each iteration. 
 
 Each release is named following `Semantic Versioning` technique (`<Major.Minor.Patch>` format).
 
-## Updating docker image
+# Deploying a new store
 
-Images are updated during `Travis` builds according to ManasTech's [`build.sh`](https://raw.githubusercontent.com/manastech/ci-docker-builder/3fee09cce08175cfd76a246dd95112686939fb9c/build.sh) script.
-Whenever a commit with an associated tag and/or a commit belonging to either `master` or a branch prefixed by `release/`
-is pushed, a new version of the image is uploaded to https://hub.docker.com/r/instedd/maap-store/tags.
+## Updating docker images
+
+Images are updated during [Travis](https://travis-ci.org/github/instedd/maap-store) builds according to ManasTech's [`build.sh`](https://raw.githubusercontent.com/manastech/ci-docker-builder/3fee09cce08175cfd76a246dd95112686939fb9c/build.sh) script.
+Whenever a commit with an associated tag and/or a commit belonging to either `master` or a branch prefixed by `release/` is pushed, a new version of the image is uploaded to [the tags](https://hub.docker.com/r/instedd/maap-store/tags).
 
 ## Upgrading containers in Rancher
 
-Once images are successfully updated, `app` and `worker` containers are upgraded for each of the targeted country 
-instances. Both app and worker containers have to be upgraded because they're based on the same image.
-Don't forget to delete the now-out-dated stopped containers after the upgrading process finishes successfully.
+Once images are successfully updated, you'll need to head over to [Rancher](https://rancher.instedd.org/). For each instance you want to deploy to, you'll need to upgrade the `app` and `worker` containers to the image you want to deploy.
+
+If any variables were added to the environment during development, remember to add them in the upgrade screen.
 
 ## Run pending migrations (if any)
 
 Run `bundle exec rake db:migrate` inside a `web` shell if there is any pending migration. 
+
+## Verify everything's ok!
+
+Access the instance you upgraded and check everything's ok! The URL is often `instance-name.instedd.org/admin`.
+
+Don't forget to delete the now-out-dated stopped containers after the upgrading process finishes successfully!
 
 # Creating a new country instance 
 
