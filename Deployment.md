@@ -20,7 +20,7 @@ Don't forget to delete the now-out-dated stopped containers after the upgrading 
 
 ## Run pending migrations (if any)
 
-Run `bundle exec rake db:migrate` if there is any pending migration 
+Run `bundle exec rake db:migrate` inside a `web` shell if there is any pending migration. 
 
 # Creating a new country instance 
 
